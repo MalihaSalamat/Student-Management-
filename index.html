@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack — Student Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Syne (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" type="image/png" href="./ChatGPT Image May 22, 2026, 10_26_07 PM.png">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">E</div>
+      <span class="brand-name">EduTrack</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">⊞</span> Dashboard
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">◎</span> Students
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">◈</span> Courses
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">◷</span> Schedule
+      </a>
+    </nav>
+
+    <!-- Study Timer in sidebar -->
+    <div class="sidebar-timer">
+      <p class="timer-label">Study Timer</p>
+      <div class="timer-display" id="studyTimer">00:00:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn" id="startTimerBtn">Start</button>
+        <button class="timer-btn secondary" id="resetTimerBtn">Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger">☰</button>
+        <h1 class="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="digital-clock" id="digitalClock">00:00:00</div>
+        <div class="avatar">S</div>
+      </div>
+    </header>
+
+    <!-- Stat Cards -->
+    <section class="stats-row">
+      <div class="stat-card card-blue">
+        <div class="stat-icon">🎓</div>
+        <div class="stat-info">
+          <p class="stat-label">Total Students</p>
+          <h2 class="stat-value" id="totalStudents">0</h2>
+        </div>
+      </div>
+      <div class="stat-card card-pink">
+        <div class="stat-icon">📚</div>
+        <div class="stat-info">
+          <p class="stat-label">Active Courses</p>
+          <h2 class="stat-value" id="totalCourses">0</h2>
+        </div>
+      </div>
+      <div class="stat-card card-green">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-info">
+          <p class="stat-label">Study Sessions</p>
+          <h2 class="stat-value" id="studySessions">0</h2>
+        </div>
+      </div>
+      <div class="stat-card card-orange">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info">
+          <p class="stat-label">Avg Age</p>
+          <h2 class="stat-value" id="avgAge">—</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Form + Student List -->
+    <section class="bottom-grid">
+
+      <!-- Add Student Form -->
+      <div class="card form-card">
+        <h2 class="card-title">Add New Student</h2>
+        <div class="form-group">
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" placeholder="e.g. Ayesha Khan" />
+        </div>
+        <div class="form-group">
+          <label for="studentAge">Age</label>
+          <input type="number" id="studentAge" placeholder="e.g. 20" min="5" max="99"/>
+        </div>
+        <div class="form-group">
+          <label for="studentCourse">Course</label>
+          <select id="studentCourse">
+            <option value="">— Select a course —</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Mobile App Dev">Mobile App Dev</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+          </select>
+        </div>
+        <button class="btn-add" id="addStudentBtn">+ Enroll Student</button>
+        <div class="form-msg" id="formMsg"></div>
+      </div>
+
+      <!-- Student List Panel -->
+      <div class="card list-card">
+        <div class="list-header">
+          <h2 class="card-title">Student Records</h2>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search students..." />
+          </div>
+        </div>
+
+        <!-- Student Cards Container -->
+        <div class="student-list" id="studentList">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🎒</div>
+            <p>No students enrolled yet.<br/>Add one using the form!</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
